@@ -1,6 +1,7 @@
 services:
   dremio:
     image: dremio/dremio-oss
+    platform: linux/amd64
     container_name: dremio
     ports:
       - "9047:9047"
@@ -8,6 +9,8 @@ services:
       - "32010:32010"
     volumes:
       - ./data:/data
+      - dremio_data:/opt/dremio/data
+
   postgres:
     image: postgres:15
     container_name: postgres
@@ -17,3 +20,22 @@ services:
       POSTGRES_DB: shop
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  warehouse:
+    image: postgres:15
+    container_name: warehouse
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: dw
+    ports:
+      - "5433:5432"
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+
+volumes:
+  dremio_data:
+  postgres_data:
+  warehouse_data:
