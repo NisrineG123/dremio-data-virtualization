@@ -23,6 +23,19 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  warehouse:
+    image: postgres:15
+    container_name: warehouse
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: dw
+    ports:
+      - "5433:5432"
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+
 volumes:
   dremio_data:
   postgres_data:
+  warehouse_data:
